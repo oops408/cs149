@@ -1,0 +1,35 @@
+    1  pwd
+    2  cd ~
+    3  mkdir -p Desktop/cs149/wsA
+    4  cd Desktop/
+    5  ls -latr
+    6  cd cs149
+    7  date
+    8  history > worksheetA.log
+    9  rm -rf ~Desktop/cs149
+   10  rm -rf Desktop
+   11  rf -rf all
+   12  sudo apt update
+   13  sudo apt install -y git make gcc gdb qemu-system-misc wget curl python3
+   14  git --version
+   15  make --version
+   16  qemu-system-riscv64 --version
+   17  riscv64-linux-gnu-gcc --version
+   18  git config --global user.email "suparn.posina@sjsu.edu" 
+   19  git config --global user.name "Suparn Posina"
+   20  git config --global --list
+   21  cd ~
+   22  pwd
+   23  ls -latr
+   24  mkdir cs149
+   25  cd cs149
+   26  git init
+   27  git branch -M main
+   28  git remote add origin https://github.com/oops408/cs149.git
+   29  git remote -v
+   30  mkdir WS_bonus
+   31  cd WS_bonus
+   32  git add .
+   33  wget -O out.pdf https://tinyurl.com/yy94jltt
+   34  ls -latr
+   35  history > cmds.log

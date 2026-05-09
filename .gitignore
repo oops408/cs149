@@ -1,0 +1,7 @@
+*.o
+ 
+*.img
+*.out
+*.log~
+out.pdf
+xv6-labs-2023/
