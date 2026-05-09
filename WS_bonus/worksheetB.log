@@ -1,0 +1,108 @@
+    1  pwd
+    2  cd ~
+    3  mkdir -p Desktop/cs149/wsA
+    4  cd Desktop/
+    5  ls -latr
+    6  cd cs149
+    7  date
+    8  history > worksheetA.log
+    9  rm -rf ~Desktop/cs149
+   10  rm -rf Desktop
+   11  rf -rf all
+   12  sudo apt update
+   13  sudo apt install -y git make gcc gdb qemu-system-misc wget curl python3
+   14  git --version
+   15  make --version
+   16  qemu-system-riscv64 --version
+   17  riscv64-linux-gnu-gcc --version
+   18  git config --global user.email "suparn.posina@sjsu.edu" 
+   19  git config --global user.name "Suparn Posina"
+   20  git config --global --list
+   21  cd ~
+   22  pwd
+   23  ls -latr
+   24  mkdir cs149
+   25  cd cs149
+   26  git init
+   27  git branch -M main
+   28  git remote add origin https://github.com/oops408/cs149.git
+   29  git remote -v
+   30  mkdir WS_bonus
+   31  cd WS_bonus
+   32  git add .
+   33  wget -O out.pdf https://tinyurl.com/yy94jltt
+   34  ls -latr
+   35  history > cmds.log
+   36  cd ~/cs149
+   37  cat > .gitignore <<'EOF'
+*.o
+ 
+*.img
+*.out
+*.log~
+out.pdf
+xv6-labs-2023/
+EOF
+
+   38  cd WS_bonus
+   39  git add cmds.log *.c
+   40  cd ~cs/149
+   41  cd ~/cs149
+   42  git add WS_bonus/cmds.log .gitignore
+   43  git commit -m "First commit" -a
+   44  git branch
+   45  git push -u origin main
+   46  cd ~/cs149
+   47  git remote -v
+   48  git push -u origin main
+   49  cd ~/cs149
+   50  git remote remove origin
+   51  git remote add origin https://github.com/oops408/cs149.git
+   52  git remote -v
+   53  git push -u origin main
+   54  git credential-cache exit
+   55  git push -u origin main
+   56  gh auth login
+   57  cd ~
+   58  git clone git://g.csail.mit.edu/xv6-labs-2023
+   59  cd xv6-labs-2023
+   60  git://g.csail.mit.edu/xv6-labs-2023
+   61  make qemu
+   62  sudo apt update
+   63  sudo apt install -y git build-essential gdb-multiarch qemu-system-misc gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu
+   64  riscv64-linux-gnu-gcc --version
+   65  riscv64-linux-gnu-ld --version
+   66  qemu-system-riscv64 --version
+   67  make clean
+   68  make TOOLPREFIX=riscv64-linux-gnu- qemu
+   69  cat user/echo.c
+   70  cat user/rm.c
+   71  cat user/grep.c
+   72  cat user/ulib.c
+   73  cat > user/sleep.c <<'EOF'
+#include "kernel/types.h"
+#include "kernel/stat.h"
+#include "user/user.h"
+
+
+
+int
+main(int argc, char *argv[])
+{
+  if(argc != 2){
+    fprintf(2, "pass arguments as: sleep ticks\n"); 
+    exit(1);
+  }
+
+  int ticks = atoi(argv[1]);
+  sleep(ticks);
+
+  exit(0);
+}
+EOF
+
+   74  nano Makefile
+   75  make qemu
+   76  ./grade-lab-util sleep
+   77  make GRADEFLAGS=sleep grade
+   78  history > worksheetB.log
